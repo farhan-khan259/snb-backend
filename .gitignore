@@ -1,0 +1,15 @@
+node_modules/
+
+# Local secrets and configuration
+.env
+.env.*
+!.env.example
+
+# Test and runtime artifacts
+coverage/
+.nyc_output/
+*.log
+logs/
+
+# OS files
+.DS_Store
