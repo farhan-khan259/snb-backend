@@ -9,7 +9,9 @@ export async function sendApplicationNotification(reference,mailer,settings){
  try{
   const result=await mailer.sendMail({from:settings.from,to:settings.to,...makeEmail(application)});
   if(!result.accepted?.length)throw new Error('Recipient rejected');
- }catch{
+ }catch(error){
+  // Keep diagnostics useful without logging credentials or submitted fields.
+  console.error('Email delivery failed for '+reference+':',error.responseCode||error.code||error.name,error.message);
   await Application.updateOne({reference,emailStatus:'sending'},{$set:{emailStatus:'failed'}});
   return false;
  }
