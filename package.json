@@ -10,12 +10,11 @@
     "start": "node init && node --env-file-if-exists=.env src/server.js",
     "dev": "node init && node --env-file-if-exists=.env --watch src/server.js",
     "test": "node --test",
-    "retry-email": "node --env-file-if-exists=.env src/retry-email.js"
+    "retry-telegram": "node --env-file-if-exists=.env src/retry-telegram.js"
   },
   "dependencies": {
     "express": "^5.1.0",
     "mongoose": "^8.13.0",
-    "nodemailer": "^6.10.1",
     "cors": "^2.8.5",
     "helmet": "^8.1.0",
     "express-rate-limit": "^7.5.0",

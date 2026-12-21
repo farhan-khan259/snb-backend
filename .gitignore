@@ -1,7 +1,6 @@
 node_modules/
 
 # Local secrets and configuration
-.env
 !.env.example
 
 # Test and runtime artifacts

@@ -7,11 +7,10 @@ import { config } from './config.js';
 import { validateApplication } from './validation.js';
 import { generateReference } from './core.js';
 import { Application,connectDatabase } from './model.js';
-import { createMailer,sendApplicationNotification } from './email.js';
+import { sendApplicationNotification } from './telegram.js';
 const settings=config();
 const demoRecords=new Map();
-let mailer;
-if(!settings.demo){await connectDatabase(settings);mailer=createMailer(settings);}
+if(!settings.demo)await connectDatabase(settings);
 const app=express();
 app.disable('x-powered-by');
 app.set('trust proxy',settings.trustProxy);
@@ -44,7 +43,7 @@ app.post('/api/applications',rateLimit({windowMs:15*60*1000,limit:10,standardHea
  }
  // A successful submission means MongoDB has accepted it. Notification state is tracked independently.
  res.status(201).json({reference:record.reference});
- sendApplicationNotification(record.reference,mailer,settings).then(sent=>{if(!sent)console.warn('Email not confirmed for '+record.reference+'; inspect notification status.');}).catch(()=>console.error('Notification update failed for '+record.reference));
+ sendApplicationNotification(record.reference,settings).then(sent=>{if(!sent)console.warn('Telegram notification not confirmed for '+record.reference+'; inspect notification status.');}).catch(()=>console.error('Telegram notification update failed for '+record.reference));
 });
 app.use((_,res)=>res.status(404).json({error:'NOT_FOUND'}));
 app.use((err,req,res,next)=>{
@@ -54,5 +53,5 @@ app.use((err,req,res,next)=>{
  res.status(status).json({error:status===500?'SERVER_ERROR':'INVALID_REQUEST'});
 });
 const server=app.listen(settings.port,settings.host,()=>console.log('Finance inquiry API ready on '+settings.host+':'+settings.port+' ('+(settings.demo?'demo':'live')+')'));
-const shutdown=()=>server.close(async()=>{mailer?.close();await mongoose.disconnect();process.exit(0);});
+const shutdown=()=>server.close(async()=>{await mongoose.disconnect();process.exit(0);});
 process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);

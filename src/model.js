@@ -4,7 +4,7 @@ const schema=new mongoose.Schema({
  productType:{type:String,enum:['personal-loan','credit-card'],required:true,default:'personal-loan'},
  fullName:{type:String,required:true,maxlength:100}, iqama:{type:String,required:true,match:/^[12]\d{9}$/}, basicSalary:{type:Number,required:true,min:0.01,max:10000000},
  mobile:{type:String,required:true}, country:{type:String,required:true}, language:{type:String,enum:['en','ar'],required:true},
- emailStatus:{type:String,enum:['pending','sending','sent','failed'],default:'pending',index:true},emailClaimedAt:Date,emailSentAt:Date,
+ telegramStatus:{type:String,enum:['pending','sending','sent','failed'],default:'pending',index:true},telegramClaimedAt:Date,telegramSentAt:Date,
  expiresAt:{type:Date,required:true}
 },{timestamps:true,strict:'throw',versionKey:false});
 schema.index({expiresAt:1},{expireAfterSeconds:0});
